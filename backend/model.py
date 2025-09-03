@@ -8,7 +8,7 @@ MODEL_PATH = "../models/best_model_convnext_v2.pth"
 class ConvNeXtSingleFrame(nn.Module):
     def __init__(self, num_classes=7):
         super().__init__()
-        base_model = timm.create_model('convnext_base', pretrained=True, num_classes=0)  # backbone sem head
+        base_model = timm.create_model('convnext_base', pretrained=True, num_classes=0) 
         self.backbone = base_model
         self.dropout = nn.Dropout(0.5)
         self.fc = nn.Linear(1024, num_classes)

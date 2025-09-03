@@ -1,8 +1,17 @@
 from fastapi import FastAPI, File, UploadFile
 from model import load_model, predict
 import uvicorn
+from fastapi.middleware.cors import CORSMiddleware
 
 app = FastAPI(title="Fake Image Detector")
+
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["*"], 
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
 
 model = load_model()
 
