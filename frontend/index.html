@@ -17,6 +17,15 @@
       <img id="previewImage" src="" alt="Pré-visualização" hidden>
     </div>
 
+    <form id="uploadForm">
+      <input type="file" id="fileInput" accept="image/*" required>
+      <select id="modelSelect">
+        <option value="convnext">ConvNeXt</option>
+        <option value="inception">InceptionV3</option>
+      </select>
+      <button type="submit">Enviar</button>
+    </form>
+
     <div class="result" id="result"></div>
   </div>
 
